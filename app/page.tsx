@@ -1,40 +1,17 @@
-import { AppSidebar } from "@/components/app-sidebar"
-import { ChartAreaInteractive } from "@/components/chart-area-interactive"
-import { DataTable } from "@/components/data-table"
-import { SectionCards } from "@/components/section-cards"
-import { SiteHeader } from "@/components/site-header"
-import {
-  SidebarInset,
-  SidebarProvider,
-} from "@/components/ui/sidebar"
+import HeroSection from "@/components/hero-section"
+import Features from "@/components/features-2"
+import IntegrationsSection from "@/components/integrations-2"
+import Content from "@/components/content-7"
+import Footer from "@/components/footer"
 
-import data from "./data.json"
-
-export default function Page() {
+export default function Home() {
   return (
-    <SidebarProvider
-      style={
-        {
-          "--sidebar-width": "calc(var(--spacing) * 72)",
-          "--header-height": "calc(var(--spacing) * 12)",
-        } as React.CSSProperties
-      }
-    >
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader />
-        <div className="flex flex-1 flex-col items-center">
-          <div className="@container/main flex flex-1 flex-col gap-2 w-full max-w-7xl">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <SectionCards />
-              <div className="px-4 lg:px-6">
-                <ChartAreaInteractive />
-              </div>
-              <DataTable data={data} />
-            </div>
-          </div>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+    <>
+      <HeroSection />
+      <Features />
+      <IntegrationsSection />
+      <Content />
+      <Footer />
+    </>
   )
 }
